@@ -1,0 +1,30 @@
+require('node:fs').mkdirSync('test-results', { recursive: true })
+const { chromium } = require('playwright')
+;(async () => {
+  const b = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
+  try {
+    const p = await b.newPage()
+    p.setDefaultTimeout(4000)
+    p.on('pageerror', console.error)
+    p.on('console', (m) => {
+      if (m.type() === 'error') console.log(m.text().slice(0, 200))
+    })
+    await p.goto('http://localhost:5173')
+    await p.click('#collisionToggle')
+    await p.selectOption('[title="Background"]', '#000000')
+    await p.click('#roof')
+    await p.locator('#ceiling input').first().fill('3.6')
+    await p.click('#placeLight')
+    await p.mouse.click(520, 330)
+    await p.click('#placeLight')
+    await p.mouse.click(860, 350)
+    await p.reload()
+    await p.waitForSelector('#collisionToggle[aria-pressed=true]')
+    await p.click('#roof')
+    console.log(await p.locator('#ceiling').innerText())
+    await p.waitForTimeout(450)
+    await p.screenshot({ path: 'test-results/night.jpg' })
+  } finally {
+    await b.close()
+  }
+})()

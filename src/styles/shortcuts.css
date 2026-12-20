@@ -1,0 +1,74 @@
+#keys {
+  border: none;
+  border-radius: 24px;
+  color: inherit;
+  background: #fff8ee;
+  padding: 22px;
+  width: min(435px, 95vw);
+  max-height: 88vh;
+}
+#keys::backdrop {
+  background: #4f241857;
+  backdrop-filter: blur(5px);
+}
+#keys button {
+  float: right;
+  font-size: 22px;
+}
+#keys h2 {
+  margin: 6px 0 18px;
+}
+#keys div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0;
+  font-size: 14px;
+}
+kbd {
+  background: #ffe5cb;
+  padding: 4px 7px;
+  border-radius: 7px;
+  font: bold 12px inherit;
+}
+#keys p {
+  font-size: 12px;
+  color: #996042;
+}
+body:has(article:not([hidden])) #edit {
+  visibility: hidden;
+}
+nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media (max-width: 1050px) {
+  #edit {
+    bottom: 88px;
+    max-height: calc(100dvh - 220px);
+    right: 68px;
+  }
+}
+@media (max-width: 600px) {
+  #edit {
+    width: 214px;
+    right: 55px;
+    padding: 10px;
+  }
+  #edit .swatches {
+    gap: 5px;
+  }
+  #edit .actions button {
+    padding: 3px 5px;
+  }
+  #edit .heading:first-child {
+    font-size: 15px;
+  }
+}
+@media (max-height: 560px) {
+  nav {
+    max-height: 60vh;
+    overflow: auto;
+  }
+}

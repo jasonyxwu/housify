@@ -1,0 +1,159 @@
+select {
+  font: inherit;
+  font-size: 20px;
+  max-width: 210px;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+#styles {
+  position: fixed;
+  top: 26px;
+  left: 55%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  background: #fff5e6;
+  border-radius: 32px;
+  box-shadow: 0 4px 12px #9a50362b;
+}
+#styles label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+#styles input {
+  width: 115px;
+}
+@media (max-width: 1060px) {
+  #styles {
+    top: 82px;
+    left: 53%;
+  }
+  #styles input {
+    width: 85px;
+  }
+  select {
+    font-size: 15px;
+    max-width: 145px;
+  }
+}
+@media (max-width: 800px) {
+  #styles {
+    top: 62px;
+    left: auto;
+    right: 6px;
+    transform: none;
+  }
+  select {
+    max-width: 110px;
+  }
+  .house {
+    display: none;
+  }
+}
+#styles select {
+  font-size: 15px;
+  max-width: 155px;
+  padding: 3px;
+}
+#styles select + select {
+  border-left: 1px solid #dbbca6;
+  padding-left: 9px;
+}
+@media (max-width: 800px) {
+  #styles select {
+    font-size: 12px;
+    max-width: 120px;
+  }
+}
+button[aria-expanded='true'] {
+  outline: 2px solid coral;
+}
+#visibility span {
+  float: right;
+}
+@media (max-width: 480px) {
+  #tools {
+    gap: 2px;
+  }
+  #history {
+    margin-left: 3px;
+  }
+  strong select {
+    max-width: 90px;
+  }
+  strong {
+    padding: 4px;
+  }
+}
+@font-face {
+  font-family: 'Nunito Variable';
+  src: url('/nunito.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: block;
+}
+body:not(.ready) > :not(main) {
+  visibility: hidden;
+}
+body:not(.ready)::before {
+  content: '';
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 4px solid #fff8;
+  border-top-color: coral;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+#edit {
+  padding: 14px;
+}
+#edit button,
+#edit input[type='color'] {
+  min-width: 0;
+  width: 41px;
+  margin: 0;
+}
+#items {
+  scrollbar-gutter: stable;
+}
+#items img {
+  max-width: 100%;
+  object-fit: contain;
+}
+#items button {
+  padding: 0 2px;
+}
+@media (max-width: 800px) {
+  article {
+    top: 110px;
+  }
+  #items {
+    scrollbar-gutter: auto;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    gap: 2px;
+  }
+  #history {
+    gap: 1px;
+  }
+  strong select {
+    max-width: 76px;
+  }
+  #tools button,
+  #history button {
+    min-width: 29px;
+    padding: 3px;
+  }
+}

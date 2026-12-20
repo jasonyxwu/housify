@@ -1,0 +1,77 @@
+header:has(.plans) {
+  z-index: 10;
+}
+.layoutPicker {
+  position: relative;
+}
+.layoutPicker > button {
+  font-size: 16px;
+}
+.layoutPicker .blueprint {
+  width: 47px;
+  height: 32px;
+  stroke-width: 0.18;
+}
+.plans {
+  position: absolute;
+  top: calc(100% + 12px);
+  padding: 9px;
+  border-radius: 22px;
+  background: #fff7e9;
+  box-shadow: 0 9px 28px #63371f38;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  width: min(394px, 95vw);
+  max-height: calc(100dvh - 94px);
+  overflow: auto;
+}
+.plans button {
+  flex-direction: column;
+  gap: 6px;
+  height: auto;
+  padding: 10px 5px;
+  border-radius: 15px;
+  background: #fffdfa;
+  box-shadow: none;
+  border: 1px solid #edd8c6;
+}
+.plans button:hover,
+.plans button[aria-pressed='true'] {
+  background: #ffe8d7;
+  border-color: coral;
+}
+.plans small {
+  display: block;
+  color: #84644c;
+  font-variant-numeric: tabular-nums;
+}
+.plans .blueprint {
+  width: 100%;
+  height: 88px;
+}
+@media (max-width: 800px) {
+  .layoutPicker > button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .layoutPicker > button .blueprint {
+    width: 35px;
+  }
+}
+@media (max-width: 560px) {
+  .layoutPicker > button span {
+    display: none;
+  }
+  .plans {
+    max-height: calc(100dvh - 65px);
+  }
+}
+@media (max-width: 375px) {
+  .layoutPicker > button svg:last-child {
+    display: none;
+  }
+  .plans button {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,164 @@
+#collisionToggle[aria-pressed='true'] {
+  background: #39765f;
+  color: white;
+  box-shadow:
+    0 3px 0 #255340,
+    inset 0 2px 5px #ffffff50;
+}
+#ceiling {
+  right: 90px;
+  width: 210px;
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+}
+#ceiling span {
+  float: right;
+}
+#ceiling select,
+#ceiling button {
+  font-size: 14px;
+  width: 100%;
+  margin-top: 12px;
+  height: 35px;
+}
+#ceiling input[type='checkbox'] {
+  width: auto;
+}
+#placeLight {
+  color: #fff;
+  background: coral;
+}
+#removeLight {
+  color: #b34831;
+}
+body:has(#placeLight:not(:disabled):focus) main {
+  cursor: crosshair;
+}
+@media (max-width: 1150px) {
+  #tools {
+    gap: 6px;
+  }
+  #styles {
+    left: 51%;
+  }
+}
+@media (max-width: 800px) {
+  #styles {
+    left: auto;
+  }
+  #ceiling {
+    right: 58px;
+  }
+  #tools {
+    gap: 2px;
+  }
+}
+@media (max-width: 480px) {
+  #tools button {
+    min-width: 31px;
+    padding: 4px;
+  }
+  #history {
+    gap: 1px;
+  }
+  strong select {
+    max-width: 76px;
+  }
+}
+@media (max-width: 355px) {
+  #tools button,
+  #history button {
+    min-width: 26px;
+    padding: 2px;
+  }
+  strong select {
+    max-width: 68px;
+  }
+}
+#saveWarning {
+  position: fixed;
+  left: 50%;
+  bottom: 95px;
+  transform: translateX(-50%);
+  width: min(92%, 480px);
+  background: #782d21;
+  color: white;
+  border-radius: 16px;
+  padding: 12px 18px;
+  z-index: 50;
+}
+article {
+  z-index: 5;
+  overflow: auto;
+  max-height: calc(100dvh - 108px);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#visibility {
+  width: 248px;
+  right: 90px;
+}
+.wallFinish {
+  border-top: 1px solid #e2bda6;
+  margin-top: 14px;
+}
+.wallFinish select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font-size: 14px;
+  margin: 6px 0;
+  padding: 5px 0;
+}
+.wallPalette {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+.wallPalette button {
+  min-width: 0;
+  padding: 0;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  border: 1px solid #8b533133;
+  box-shadow: none;
+}
+.wallPalette button[aria-pressed='true'] {
+  outline: 2px solid #8f4825;
+  outline-offset: 2px;
+}
+.wallFinish section input {
+  flex: 1;
+  height: 36px;
+  padding: 0;
+  min-width: 0;
+}
+.wallFinish section button {
+  height: 34px;
+  font-size: 13px;
+}
+.wallFinish section button:disabled {
+  opacity: 0.55;
+  cursor: default;
+  transform: none;
+}
+@media (max-width: 800px) {
+  article,
+  #visibility,
+  #ceiling {
+    right: 58px;
+    max-width: calc(100vw - 72px);
+    max-height: calc(100dvh - 124px);
+    padding: 14px;
+  }
+}
+@media (max-height: 450px) {
+  article,
+  #visibility,
+  #ceiling {
+    top: 58px;
+    max-height: calc(100dvh - 66px);
+  }
+}

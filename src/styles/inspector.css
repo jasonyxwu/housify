@@ -1,0 +1,105 @@
+#edit {
+  display: block;
+  width: 249px;
+  right: 93px;
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  padding: 14px 17px;
+}
+#edit[hidden] {
+  display: none;
+}
+#edit .heading {
+  justify-content: space-between;
+}
+#edit .heading:first-child {
+  font-size: 18px;
+  letter-spacing: -0.5px;
+}
+#edit button {
+  width: auto;
+  height: 32px;
+  font-size: 13px;
+  padding: 4px 7px;
+}
+#edit svg {
+  width: 17px;
+}
+#edit span {
+  color: #bc492f;
+  font-variant-numeric: tabular-nums;
+}
+#edit .heading:nth-of-type(2) {
+  margin-top: 12px;
+  border-top: 1px solid #ebcdb7;
+  padding-top: 7px;
+  font-size: 14px;
+}
+#edit [data-do='resetColors'] {
+  color: #ac5033;
+  font-size: 12px;
+}
+#edit .part {
+  background: #ffead5;
+  border-radius: 13px;
+  padding: 3px 7px;
+  margin: 4px 0 12px;
+}
+#edit select {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+}
+#edit input[type='color'] {
+  width: 33px;
+  height: 32px;
+  padding: 0;
+}
+#edit input::-webkit-color-swatch {
+  border-radius: 8px;
+  border: 1px solid #61311533;
+}
+#edit .swatches {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+#edit .swatches button {
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: inset 0 0 0 1px #74432426;
+}
+#edit .chosen {
+  outline: 2px solid #8f4825;
+  outline-offset: 2px;
+}
+#edit .actions {
+  margin-top: 15px;
+  justify-content: space-between;
+  gap: 3px;
+}
+#edit .actions button {
+  background: #ffe4ca;
+  gap: 4px;
+}
+#edit [data-do='delete'] {
+  color: #ba3423;
+}
+#edit .fabric,
+.mountControls label:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 4px 0 10px;
+}
+#edit .fabric select,
+#edit .mountControls select {
+  padding: 5px;
+  background: #ffe6cd;
+  border-radius: 8px;
+  flex: 0 1 auto;
+  font-size: 13px;
+}
